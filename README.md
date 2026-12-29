@@ -2,7 +2,7 @@
 ![rank](https://make.fun/badge/best-curling-game-20261228-2125/yokangli/button-and-broom-curling/rank.svg)
 ![reward](https://make.fun/badge/best-curling-game-20261228-2125/yokangli/button-and-broom-curling/reward.svg)
 
-Entry for the make.fun bounty: https://make.fun/bounty/best-curling-game-20261228-2125
+[Entry for the make.fun bounty](https://make.fun/bounty/best-curling-game-20261228-2125)
 
 # Button & Broom — Curling Club
 
