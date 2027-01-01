@@ -1,10 +1,13 @@
 // Button & Broom — a complete curling game (Node 22, standard library only).
 // The game is this directory's game/ folder: plain static files a desktop
 // browser loads offline (game/index.html and its ES modules, no library, no
-// network request). You play a four-end club match against a Granite AI skip:
-// aim, weight and handle on every delivery, sweeping that carries the stone
-// farther and holds its line, elastic take-outs, real closest-stone scoring,
-// and hammer passing to the team that did not score each end.
+// network request). Button & Broom — the Lantern Bonspiel: four-end matches
+// up a ladder of three named rival skips (Mara the Reader, Old Fenwick,
+// Sovereign), shot calls (guard/draw/freeze/takeout/peel) that set a
+// recommended line and weight, a zoned weight meter, sweepers and a skip on
+// the ice, sweeping that carries the stone farther and holds its line,
+// elastic take-outs, real closest-stone scoring, and hammer passing to the
+// team that did not score each end.
 // This program hands the entry in: it copies game/ and screenshots/ from
 // beside this file to /output and writes /output/dossier.json, the summary
 // the judge reads, with the vendored make.fun library.
