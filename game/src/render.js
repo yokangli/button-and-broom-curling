@@ -190,13 +190,16 @@ export function drawScoreboard(ctx, state) {
 
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ffd640'; ctx.font = '800 30px system-ui, sans-serif';
-  ctx.fillText(`END ${Math.min(state.end, MATCH.ends)} / ${MATCH.ends}`, 470, 58);
+  ctx.fillText(`END ${Math.min(state.end, MATCH.ends)} / ${MATCH.ends}`, 442, 58);
   ctx.font = '600 14px system-ui, sans-serif'; ctx.fillStyle = '#9fc3dd';
-  ctx.fillText(state.phase === 'over' ? 'MATCH RESULT' : `${TEAMS[state.hammer].name} HAS HAMMER`, 470, 82);
-  hammerIcon(ctx, 470 + (state.hammer === 0 ? -118 : 118), 44);
+  const hammerText = state.phase === 'over' ? 'MATCH RESULT'
+    : state.hammer === 0 ? 'YOU HAVE HAMMER' : 'GRANITE AI HAS HAMMER';
+  ctx.fillText(hammerText, 442, 82);
+  // Hammer icon sits just left of the hammer line, clear of the score grid.
+  hammerIcon(ctx, 442 - ctx.measureText(hammerText).width / 2 - 22, 74);
 
   // Score grid: one column per end plus total.
-  const gx = 660, colW = 62;
+  const gx = 706, colW = 58;
   ctx.font = '700 13px system-ui, sans-serif'; ctx.fillStyle = '#9fc3dd';
   for (let e = 0; e < MATCH.ends; e++) ctx.fillText(String(e + 1), gx + e * colW, 40);
   ctx.fillText('TOTAL', gx + MATCH.ends * colW + 14, 40);
@@ -204,7 +207,7 @@ export function drawScoreboard(ctx, state) {
     const y = 64 + t * 26;
     ctx.textAlign = 'right'; ctx.fillStyle = team.color;
     ctx.font = '800 16px system-ui, sans-serif';
-    ctx.fillText(team.name, gx - 34, y);
+    ctx.fillText(team.name, gx - 30, y);
     ctx.textAlign = 'center'; ctx.fillStyle = '#f4f9fc'; ctx.font = '700 19px system-ui, sans-serif';
     for (let e = 0; e < MATCH.ends; e++) {
       const v = state.endScores[e]?.[t];
@@ -215,7 +218,7 @@ export function drawScoreboard(ctx, state) {
     ctx.fillText(String(state.score[t]), gx + MATCH.ends * colW + 14, y);
     // Stones remaining as pips.
     for (let i = 0; i < MATCH.stonesPerEnd - state.thrown[t]; i++) {
-      ctx.beginPath(); ctx.arc(1120 + i * 24, y - 6, 8, 0, 7);
+      ctx.beginPath(); ctx.arc(1086 + i * 23, y - 6, 8, 0, 7);
       ctx.fillStyle = team.color; ctx.fill();
       ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 1.5; ctx.stroke();
     }

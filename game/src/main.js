@@ -294,35 +294,44 @@ function stageShot(kind) {
   const place = (team, x, y, angle) => {
     const s = makeStone(team, x, y); s.angle = angle; state.stones.push(s); return s;
   };
-  state.score = [3, 2];
-  state.endScores = [[2, 0], [0, 2], [1, 0]];
-  state.end = 4;
   state.hammer = 0;
   if (kind === 'start') {
+    // Title screen over a clean sheet: end 1, 0-0, no stones thrown yet.
     state.phase = 'menu';
-    place(0, SHEET.houseX - 18, SHEET.centerY + 26, 0.4);
-    place(1, SHEET.houseX + 58, SHEET.centerY - 44, 2.1);
-    place(0, 838, SHEET.centerY - 8, 1.2);
-    place(1, SHEET.houseX - 96, SHEET.centerY + 74, 5.0);
-    state.thrown = [2, 2];
-    state.brushTrail = trailPoints(560, SHEET.centerY + 66, 838, SHEET.centerY - 8);
+    state.end = 1;
+    state.score = [0, 0];
+    state.endScores = [];
+    state.thrown = [0, 0];
+    state.brushTrail = [];
     state.message = 'Welcome to the club.';
   } else if (kind === 'play') {
+    // Late in end 4: a crowded house, guards out front, and the player's
+    // fifth stone sliding in under the brushes with the score at 3-2.
     state.phase = 'sliding';
     state.turn = 0;
-    place(1, SHEET.houseX - 30, SHEET.centerY - 34, 2.4);
-    place(0, SHEET.houseX + 66, SHEET.centerY + 40, 0.9);
-    place(1, 852, SHEET.centerY + 6, 4.2);
-    place(0, SHEET.houseX - 112, SHEET.centerY - 82, 3.3);
+    state.end = 4;
+    state.score = [3, 2];
+    state.endScores = [[2, 0], [0, 2], [1, 0]];
+    place(0, SHEET.houseX + 6, SHEET.centerY, 0.4);          // sitting on the button
+    place(1, SHEET.houseX - 30, SHEET.centerY - 34, 2.4);    // AI stone biting the 4ft
+    place(0, SHEET.houseX + 38, SHEET.centerY - 52, 0.9);
+    place(1, SHEET.houseX - 52, SHEET.centerY + 38, 5.0);
+    place(0, SHEET.houseX + 66, SHEET.centerY + 40, 2.8);
     place(1, SHEET.houseX + 12, SHEET.centerY + 104, 1.7);
+    place(0, SHEET.houseX - 112, SHEET.centerY - 82, 3.3);   // corner guard
+    place(1, 852, SHEET.centerY + 6, 4.2);                   // centre guard
+    place(1, 932, SHEET.centerY + 66, 1.1);                  // second guard
     const moving = place(0, 742, SHEET.centerY - 52, 0.6);
     moving.vx = 210; moving.vy = 26; moving.moving = true; moving.spin = 0.8;
     state.delivered = moving;
     state.sweeping = true;
-    state.thrown = [4, 3];
+    state.thrown = [5, 5];
     state.brushTrail = trailPoints(430, SHEET.centerY - 96, 784, SHEET.centerY - 46);
     state.message = 'Away it goes — hold SPACE to sweep!';
   } else {
+    state.end = 4;
+    state.score = [3, 2];
+    state.endScores = [[2, 0], [0, 2], [1, 0]];
     state.phase = 'over';
     place(0, SHEET.houseX - 12, SHEET.centerY + 14, 0.3);
     place(0, SHEET.houseX + 44, SHEET.centerY - 30, 2.8);
